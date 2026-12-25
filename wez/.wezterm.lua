@@ -12,8 +12,11 @@ local act = wezterm.action
 config.initial_cols = 100
 config.initial_rows = 28
 
-config.font_size = 16
--- config.font = wezterm.font 'Maple Mono NF'
+config.font_size = 17
+config.font = wezterm.font_with_fallback {
+  'IBM Plex Mono', 
+  'Maple Mono NF CN'
+}
 config.color_scheme = 'Catppuccin Mocha'
 config.default_cursor_style = 'BlinkingBar'
 config.enable_scroll_bar = true
@@ -22,9 +25,9 @@ if wezterm.target_triple:find("windows") then
   config.default_prog = { 'C:/Users/kokic/packages/multiple/nu/nu.exe' }
 end
 
-if wezterm.target_triple:find("darwin") then
-  config.default_prog = { '/opt/homebrew/bin/nu' }
-end
+-- if wezterm.target_triple:find("darwin") then
+--   config.default_prog = { '/opt/homebrew/bin/nu' }
+-- end
 
 config.window_frame = {
   -- font = wezterm.font 'Roboto',
